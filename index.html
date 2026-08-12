@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eee3da">
+<title>Для Малики ❤️</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+ background:radial-gradient(circle at 50% 12%,#fffaf6 0,#eee1d7 48%,#d4c2b7 100%);
+ font-family:Georgia,"Times New Roman",serif;color:#553d36;
+}
+#app{width:100%;height:100dvh;min-height:100svh;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.hidden{display:none!important}
+
+/* FIRST SCREEN */
+#closed{transition:opacity .65s ease,transform .8s ease}
+#closed.hide{opacity:0;transform:scale(1.015);pointer-events:none}
+.envelope-wrap{
+ width:min(94vw,680px);height:min(82svh,680px);
+ aspect-ratio:1/1;position:relative;display:flex;align-items:center;justify-content:center;
+}
+.ref{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 32px rgba(60,40,32,.20))}
+.seal-hit{
+ position:absolute;left:50%;top:50%;width:145px;height:145px;
+ transform:translate(-50%,-50%);border-radius:50%;cursor:pointer
+}
+.seal-hit:before{
+ content:"";position:absolute;inset:-9px;border:2px solid rgba(143,25,60,.34);
+ border-radius:50%;animation:ring 1.8s ease-out infinite
+}
+@keyframes ring{0%{transform:scale(.72);opacity:.8}100%{transform:scale(1.18);opacity:0}}
+.hint{
+ position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);
+ color:#704f46;font:700 13px Arial,sans-serif;letter-spacing:.08em;
+ white-space:nowrap;opacity:.85;
+ animation:hint 1.7s ease-in-out infinite;
+}
+@keyframes hint{50%{opacity:.42;transform:translate(-50%,-47%)}}
+
+/* OPENING */
+#opening{opacity:0;pointer-events:none;background:transparent}
+#opening.show{opacity:1;pointer-events:auto}
+.openwrap{
+ width:min(94vw,680px);height:min(82svh,680px);aspect-ratio:1/1;
+ position:relative;perspective:1600px;filter:drop-shadow(0 30px 35px rgba(60,40,32,.20))
+}
+.openwrap .base{position:absolute;inset:0;border-radius:6px;background:#ead9ce}
+.letter{
+ position:absolute;z-index:1;left:9%;right:9%;top:8%;bottom:8%;
+ background:linear-gradient(145deg,#fffdf9,#f4e9df);
+ box-shadow:0 18px 35px rgba(55,38,31,.18);
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ padding:25px;color:#8b2d4d;font-size:25px;line-height:1.45;
+ opacity:0;transform:translateY(12px);
+}
+.flap{
+ position:absolute;inset:0;z-index:5;overflow:hidden;
+ backface-visibility:hidden;transform-style:preserve-3d;
+ transition:transform 1.35s cubic-bezier(.18,.72,.18,1),opacity .7s ease;
+}
+.flap img{position:absolute;width:100%;height:100%;object-fit:contain;left:0;top:0}
+.flap.tl{clip-path:polygon(0 0,50% 0,50% 50%);transform-origin:0 0}
+.flap.tr{clip-path:polygon(50% 0,100% 0,50% 50%);transform-origin:100% 0}
+.flap.bl{clip-path:polygon(0 100%,0 0,50% 50%);transform-origin:0 100%}
+.flap.br{clip-path:polygon(100% 100%,100% 0,50% 50%);transform-origin:100% 100%}
+#opening.open .tl{transform:rotateY(-76deg);opacity:.04}
+#opening.open .tr{transform:rotateY(76deg);opacity:.04}
+#opening.open .bl{transform:rotateY(-68deg);opacity:.04;transition-delay:.22s}
+#opening.open .br{transform:rotateY(68deg);opacity:.04;transition-delay:.22s}
+#opening.open .letter{animation:letterIn 1.25s .35s forwards}
+@keyframes letterIn{to{opacity:1;transform:translateY(0)}}
+
+/* STORY */
+#story,#photos,#question{
+ background:linear-gradient(145deg,#f8eee8,#fffaf7);
+ overflow:auto;
+ align-items:flex-start;
+ padding:
+   max(28px,env(safe-area-inset-top))
+   max(18px,env(safe-area-inset-right))
+   max(42px,env(safe-area-inset-bottom))
+   max(18px,env(safe-area-inset-left));
+ -webkit-overflow-scrolling:touch;
+}
+.content{width:min(100%,560px);margin:auto;text-align:center}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.18em;color:#9b766b;text-transform:uppercase}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.12;color:#8e2f4e;margin:12px 0 18px}
+h2{font-size:clamp(26px,7vw,36px);line-height:1.2;color:#8e2f4e;margin:10px 0 18px}
+p{font-size:17px;line-height:1.7;margin:12px 0}
+.fade-text{animation:fadeText .9s both}
+@keyframes fadeText{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.next{
+ margin:25px auto 8px;border:0;border-radius:999px;padding:15px 29px;
+ background:#963653;color:#fff;font:bold 15px Arial,sans-serif;
+ box-shadow:0 10px 24px rgba(100,35,55,.20);cursor:pointer
+}
+.heart{font-size:38px;display:block;margin:8px 0 16px;animation:heart 1.5s ease-in-out infinite}
+@keyframes heart{50%{transform:scale(1.08)}}
+
+/* PHOTO MOMENTS */
+.photos-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 10px
+}
+.photo-card{
+ background:#fff;padding:8px 8px 17px;box-shadow:0 12px 28px rgba(60,40,35,.14)
+}
+.photo-card:nth-child(1){transform:rotate(-3deg)}
+.photo-card:nth-child(2){transform:rotate(4deg)}
+.photo-card:nth-child(3){transform:rotate(3deg)}
+.photo-card:nth-child(4){transform:rotate(-4deg)}
+.photo-card img{
+ display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;background:#e8ded8
+}
+.photo-card span{display:block;margin-top:8px;font-size:12px;color:#98766e}
+
+/* QUESTION */
+.question-card{
+ width:100%;padding:28px 20px 24px;border-radius:24px;
+ background:rgba(255,255,255,.72);
+ box-shadow:0 18px 45px rgba(74,48,40,.13);
+}
+.buttons{position:relative;height:180px;margin-top:16px}
+.btn{
+ position:absolute;border-radius:999px;padding:15px 27px;
+ font:bold 16px Arial,sans-serif;cursor:pointer;touch-action:none
+}
+.yes{left:50%;top:25px;transform:translateX(-112%);border:0;background:#963653;color:white;box-shadow:0 9px 20px rgba(100,35,55,.22)}
+.no{left:50%;top:25px;transform:translateX(12%);border:1px solid #ddc9c1;background:#fff;color:#80635b}
+.success{font-size:26px;line-height:1.5;color:#963653;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="closed" class="screen">
+ <div class="envelope-wrap">
+  <img class="ref" src="reference.png" alt="Конверт">
+  <div class="seal-hit" onclick="openEnvelope()"></div>
+  <div class="hint">НАЖМИ НА ПЕЧАТЬ ❤️</div>
+ </div>
+</section>
+
+<section id="opening" class="screen">
+ <div class="openwrap">
+  <div class="base"></div>
+  <div class="letter">Моя любимая Малика,<br>этот конверт был для тебя… ❤️</div>
+  <div class="flap tl"><img src="reference.png"></div>
+  <div class="flap tr"><img src="reference.png"></div>
+  <div class="flap bl"><img src="reference.png"></div>
+  <div class="flap br"><img src="reference.png"></div>
+ </div>
+</section>
+
+<section id="story" class="screen hidden">
+ <div class="content">
+  <span class="eyebrow">для тебя, любимая</span>
+  <span class="heart">❤️</span>
+  <h1>Моя любимая Малика</h1>
+
+  <div class="fade-text">
+   <p><b>Я хочу принести тебе свои искренние извинения.</b></p>
+
+   <p>Прости меня, пожалуйста, за мои поступки и за те ошибки, которые я совершал в наших отношениях. Я понимаю, что некоторые мои слова и действия могли причинить тебе боль. Мне правда жаль, и я не хочу делать вид, будто этого не было.</p>
+
+   <p>Я правда люблю тебя больше всего на свете. Ты стала для меня не просто любимым человеком — ты моё родное место, моё небо, моя земля и моя вселенная. Ты — лучшее, что есть в моей жизни.</p>
+
+   <p>Мне не нужны идеальные отношения. Мне нужны <b>мы</b>. Я хочу продолжить жизнь рядом с тобой, проходить вместе и хорошие, и трудные дни, поддерживать тебя и каждый день становиться для тебя лучше.</p>
+
+   <p>Я хочу, чтобы спустя 30 или 40 лет мы сидели рядом, уже постаревшие, и с улыбкой вспоминали наши сегодняшние моменты. Чтобы мы помнили, сколько всего прошли вместе, сколько раз смеялись, сколько раз поддерживали друг друга и как всё это время выбирали друг друга.</p>
+
+   <p>Я надеюсь, что мы проживём долгую жизнь вместе и однажды встретим старость рядом друг с другом. Я буду стараться делать для тебя всё, что в моих силах, даже когда мне будет трудно.</p>
+
+   <p>Ты можешь быть моей опорой, а я хочу быть твоей. Я не обещаю быть идеальным — но обещаю стараться, слышать тебя, беречь тебя и не относиться к нашей любви как к чему-то само собой разумеющемуся.</p>
+
+   <p><b>Спасибо тебе за всё, что между нами было и есть. Я люблю тебя. И я хочу, чтобы впереди у нас было ещё очень много наших дней. ❤️</b></p>
+  </div>
+
+  <button class="next" onclick="show('photos')">Посмотреть наши моменты →</button>
+ </div>
+</section>
+
+<section id="photos" class="screen hidden">
+ <div class="content">
+  <span class="eyebrow">наши воспоминания</span>
+  <h2>Наши любимые моменты ❤️</h2>
+  <p>Здесь будут наши фотографии — те самые моменты, которые хочется сохранить навсегда.</p>
+  <div class="photos-grid">
+   <div class="photo-card"><img src="photo1.jpg" alt=""><span>Наш момент</span></div>
+   <div class="photo-card"><img src="photo2.jpg" alt=""><span>Наш момент</span></div>
+   <div class="photo-card"><img src="photo3.jpg" alt=""><span>Наш момент</span></div>
+   <div class="photo-card"><img src="photo4.jpg" alt=""><span>Наш момент</span></div>
+  </div>
+  <button class="next" onclick="show('question')">Дальше ❤️</button>
+ </div>
+</section>
+
+<section id="question" class="screen hidden">
+ <div class="content">
+  <div class="question-card">
+   <span class="heart">❤️</span>
+   <h2>Малика, пойдёшь со мной дальше?</h2>
+   <p>Я хочу, чтобы впереди у нас было ещё больше дней, которые мы будем вспоминать с улыбкой.</p>
+   <div class="buttons" id="buttons">
+    <button class="btn yes" onclick="yesAnswer()">ДААА ❤️</button>
+    <button class="btn no" id="no">НЕТ 😈</button>
+   </div>
+   <div id="success"></div>
+  </div>
+ </div>
+</section>
+
+</div>
+<script>
+function openEnvelope(){
+ const c=document.getElementById('closed');
+ const o=document.getElementById('opening');
+ c.classList.add('hide');
+ setTimeout(()=>{
+   o.classList.add('show');
+   requestAnimationFrame(()=>o.classList.add('open'));
+ },380);
+ setTimeout(()=>{
+   o.classList.remove('show');
+   show('story');
+ },2700);
+}
+function show(id){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+const no=document.getElementById('no');
+const box=document.getElementById('buttons');
+function flee(e){
+ if(e)e.preventDefault();
+ const r=box.getBoundingClientRect(), b=no.getBoundingClientRect();
+ no.style.transform='none';
+ no.style.left=(4+Math.random()*Math.max(5,r.width-b.width-8))+'px';
+ no.style.top=(10+Math.random()*Math.max(5,r.height-b.height-20))+'px';
+}
+no.addEventListener('pointerenter',flee);
+no.addEventListener('pointerdown',flee);
+no.addEventListener('touchstart',flee,{passive:false});
+function yesAnswer(){
+ no.style.display='none';
+ document.getElementById('success').innerHTML='<div class="success">Я знал ❤️<br>Тогда идём дальше вместе.</div>';
+}
+</script>
+</body>
+</html>
